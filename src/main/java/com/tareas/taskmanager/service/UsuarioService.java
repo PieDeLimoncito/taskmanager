@@ -60,4 +60,18 @@ public class UsuarioService {
         var u = buscarUsuarioEntityPorId(id);
         return UsuarioMapper.toDTO(u);
     }
+
+    public UsuarioDTO actualizarUsuarioDTO(int id, CrearUsuarioDTO dto){
+        var u = buscarUsuarioEntityPorId(id);
+
+        if(dto == null){
+            throw new IllegalArgumentException("Datos por actualizar no existentes");
+        }
+
+        u.cambiarNombre(dto.getNombre());
+        u.cambiarEdad(dto.getEdad());
+        u.cambiarProfesion(dto.getProfesion());
+
+        return UsuarioMapper.toDTO(u);
+    }
 }
